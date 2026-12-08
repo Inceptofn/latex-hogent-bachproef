@@ -2,6 +2,12 @@
   "latex-workshop.latex.outDir": "../output",
   "latex-workshop.latex.recipes": [
         {
+            "name": "xelatex (snel, live preview)",
+            "tools": [
+                "xelatex"
+            ]
+        },
+        {
             "name": "xelatex ➞ biber ➞ xelatex× 2",
             "tools": [
                 "xelatex",
@@ -67,7 +73,9 @@
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.latex.recipe.default": "first",
-    "latex-workshop.latex.autoClean.run": "onBuilt",
+    "latex-workshop.latex.autoClean.run": "never",
+    "files.autoSave": "afterDelay",
+    "files.autoSave.delay": 4000,
     "latex-workshop.latex.clean.method": "glob",
     "latex-workshop.latex.clean.fileTypes": [
         "**/*.acn",
@@ -109,7 +117,9 @@
     "latex-workshop.intellisense.citation.backend": "biblatex",
     "latex-workshop.intellisense.package.enabled": true,
     "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
-    "latex-workshop.latex.autoBuild.interval": 30000,
+    "latex-workshop.latex.autoBuild.interval": 1000,
+    "latex-workshop.linting.chktex.enabled": false,
+    "latex-workshop.linting.chktex.exec.run": "never",
     "latex-workshop.latex.clean.subfolder.enabled": true,
     "latex-workshop.latex.magic.args": [
         "-synctex=1",

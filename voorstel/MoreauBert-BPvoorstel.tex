@@ -1,0 +1,60 @@
+%==============================================================================
+% Sjabloon onderzoeksvoorstel bachproef
+%==============================================================================
+% Gebaseerd op document class `hogent-article'
+% zie <https://github.com/HoGentTIN/latex-hogent-article>
+
+\documentclass{hogent-article}
+
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\tcbset{markering/.style={breakable, enhanced, frame hidden, sharp corners,
+  boxrule=0pt, left=3pt, right=3pt, top=2pt, bottom=2pt, before skip=6pt,
+  after skip=6pt}}
+\newtcolorbox{probleemstelling}{markering, colback=hogent-ochre!25}
+\newtcolorbox{hoofdvraag}{markering, colback=hogent-blue!20}
+\newtcolorbox{deelvragenprobleem}{markering, colback=hogent-pink!25}
+\newtcolorbox{deelvragenoplossing}{markering, colback=hogent-lightgreen!25}
+
+% Invoegen bibliografiebestand
+\addbibresource{voorstel.bib}
+
+% Informatie over de opleiding, het vak en soort opdracht
+\studyprogramme{Professionele bachelor toegepaste informatica}
+\course{Bachelorproef}
+\assignmenttype{Onderzoeksvoorstel}
+
+\academicyear{2026-2027}
+
+\title{Hoe gaan Unreal Engine, Unity en Godot om met shadercompilatie en shader variants, en welke optimalisatietechnieken verminderen laadtijd, stutter, opslag en systeembelasting het meest?}
+
+\author{Bert Moreau}
+\email{bert.moreau@student.hogent.be}
+
+\projectrepo{https://github.com/Inceptofn/latex-hogent-bachproef}
+
+\supervisor[Co-promotor]{Nog niet gekend (meneer De Witte stond hiervoor in contact met Larian Studios)}
+
+\specialisation{Game development}
+\keywords{Shaders, game engines, shadercompilatie, pipeline state objects, Unity, Unreal Engine, Godot}
+
+\begin{document}
+
+\begin{abstract}
+  Veel 3D-games gebruiken complexe shaders om visuele effecten te creëren. Omdat elke combinatie van opties een aparte shadervariant vereist, loopt het aantal varianten snel op. Die varianten nemen veel opslag in en moeten gecompileerd worden voordat ze gebruikt kunnen worden: gebeurt dat vooraf, dan ontstaat een lange laadtijd, gebeurt het tijdens het spelen, dan hapert het beeld (stutter). Deze bachelorproef onderzoekt hoe de game engines Unreal Engine, Unity en Godot omgaan met shadercompilatie en shadervarianten, en welke optimalisatietechnieken laadtijd, stutter en opslag het meest verminderen, met de minste systeembelasting. Hiervoor wordt een vergelijkende studie met een proof-of-concept uitgevoerd. In de drie engines wordt een identieke testscène gebouwd, waarin de standaardinstellingen, de eigen optimalisatietechnieken van elke engine en een hybride aanpak die technieken combineert, gemeten en vergeleken worden op laadtijd, stutter, opslag en systeembelasting. Verwacht wordt dat variant stripping vooral de opslag verlaagt, dat het vooraf compileren van pipelines de stutter vermindert ten koste van een langere laadtijd, en dat ubershaders de laadtijd beperken ten koste van een hogere GPU-belasting. De verwachte conclusie is dat geen enkele techniek alle problemen oplost en dat een hybride aanpak de beste totale afweging biedt, al kan de beste keuze afhangen van het type game. De resultaten helpen game-ontwikkelaars kiezen welke technieken ze inschakelen. Studio's met een eigen engine krijgen inzicht in welke technieken het overwegen waard zijn.
+\end{abstract}
+
+\tableofcontents
+
+% De hoofdtekst van het voorstel zit in een apart bestand, zodat het makkelijk
+% kan opgenomen worden in de bijlagen van de bachelorproef zelf.
+\input{voorstel-inhoud}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

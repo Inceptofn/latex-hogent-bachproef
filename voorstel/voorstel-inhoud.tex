@@ -1,84 +1,180 @@
+\bigskip\noindent\textbf{Kleurcodes}\par\smallskip
+\noindent\colorbox{hogent-ochre!25}{probleemstelling}\par
+\noindent\colorbox{hogent-blue!20}{hoofdonderzoeksvraag}\par
+\noindent\colorbox{hogent-pink!25}{deelvragen probleemdomein}\par
+\noindent\colorbox{hogent-lightgreen!25}{deelvragen oplossingsdomein}\par
+
 %---------- Inleiding ---------------------------------------------------------
-
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
 
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Grote 3D-games tonen bij de eerste opstart of na een update vaak een melding ``shaders compileren'' (Engels: \emph{compiling shaders}), en tijdens de eerste minuten van het spel hapert het beeld soms. Een shader is een klein programma dat bepaalt hoe objecten in de game eruitzien, en zo de kleur van elke pixel op het scherm berekent~\autocite{AkenineMoller2018}. Dit programma wordt uitgevoerd op de grafische kaart (GPU). Een 3D-game heeft veel shaders en shadervarianten omdat voor elke combinatie van licht, textuur en andere parameters een aparte shadervariant nodig is. Compileert de game de shaders pas tijdens het spelen, dan hapert het beeld. Doet hij al het compileren vooraf, dan krijgt de speler een lang laadscherm~\autocite{Godot2025Pipelines}. Een game engine is de softwarebasis waarop een game gebouwd wordt, met onder meer de renderer, die bepaalt hoe shaders gecompileerd en ingeladen worden~\autocite{Gregory2018}.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+\begin{probleemstelling}
+  Voor ontwikkelaars betekenen veel shadervarianten grotere builds en downloads, langere buildtijden en meer geheugen. Ontwikkelaars moeten daarbij kiezen hoe ze shaders compileren en opslaan. Tijdens het spelen compileren kost vloeiendheid, vooraf compileren zorgt voor een lange laadtijd. Varianten schrappen bespaart opslag, maar een geschrapte variant die toch nodig blijkt, kan visuele fouten veroorzaken. Elke game engine (Unity, Unreal Engine~5, Godot~4) heeft eigen technieken om deze nadelen te beperken, maar het is onduidelijk welke techniek het best werkt.
+\end{probleemstelling}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+De doelgroep zijn graphics-programmeurs en technical artists, die in gamestudio's de renderinstellingen, de buildpijplijn en de shaders beheren. Studio's die met Unity, Unreal Engine~5 of Godot~4 werken, kunnen met de resultaten kiezen welke technieken ze inschakelen; studio's met een eigen engine kunnen afleiden welke technieken het waard zijn om zelf te bouwen.
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+\begin{hoofdvraag}
+  Welke optimalisatietechnieken om shaders te compileren en shadervarianten te beheren verminderen in Unreal Engine~5, Unity en Godot~4 het meest de laadtijd, stutter en opslag, met de minste systeembelasting?
+\end{hoofdvraag}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\begin{deelvragenprobleem}
+  \begin{enumerate}
+    \item Wat zijn shaders, shadervarianten en Pipeline State Objects (PSO's), en hoe worden ze gecompileerd, opgeslagen en ingeladen?
+    \item Waarom nemen shaders veel opslag in en laden ze traag?
+    \item Hoeveel laadtijd, stutter, opslag en systeembelasting (RAM, VRAM, CPU en GPU) veroorzaken shaders bij de standaardinstellingen van elke engine in een identieke testscène?
+  \end{enumerate}
+\end{deelvragenprobleem}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+\begin{deelvragenoplossing}
+  \begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Welke technieken bestaan er in elke engine om shaders te compileren en shadervarianten te beheren en wat zijn de voor- en nadelen?
+    \item Hoe ziet een hybride combinatie van technieken eruit, en hoe kan die in elke game engine toegepast worden?
+    \item Wat is het effect van elke aanpak, inclusief de hybride, ten opzichte van de standaardaanpak van de engine, op laadtijd, stutter, opslag, en systeembelasting (RAM, VRAM, CPU en GPU)?
+    \item Welke aanbevelingen volgen hieruit per engine, en welke technieken zijn het overwegen waard voor een studio met een eigen engine?
+  \end{enumerate}
+\end{deelvragenoplossing}
+
+Het eindresultaat is een Proof of Concept met een identieke testscène in de drie engines, meet-\\scripts en een advies per engine. Het onderzoek is geslaagd wanneer meetbaar kan worden aangetoond welke techniek per engine de beste afweging maakt tussen laadtijd, stutter, opslag en systeembelasting (RAM, VRAM, CPU en GPU).
 
 %---------- Stand van zaken ---------------------------------------------------
 
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\begin{table*}[t]
+  \centering
+  \caption{Overzicht van bestaande technieken om shadercompilatie te optimaliseren.}
+  \label{tab:technieken}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Techniek} & \textbf{Gebruikt in} & \textbf{Voordeel} & \textbf{Nadeel} \\
+    \midrule
+    Variant stripping~\autocite{Unity2025Stripping, Riccio2018}
+      & Unity
+      & Minder opslag, kortere buildtijd
+      & Een geschrapte variant die toch nodig is, wordt stil vervangen \\
+    PSO precaching en gebundelde PSO-cache~\autocite{EpicGames2025PSO, EpicGames2025Bundled}
+      & Unreal Engine~5
+      & Minder stutter tijdens het spelen
+      & Langere laadtijd; steunt op de driver-cache; niet voor D3D11 en ray tracing \\
+    Ubershaders met achtergrondcompilatie~\autocite{Godot2025Pipelines, Dolphin2017}
+      & Godot~4.4
+      & Korte laadtijd en weinig stutter
+      & Trager per pixel; niet elke pijplijn wordt vooraf gedetecteerd \\
+    Graphics pipeline libraries~\autocite{Ginsburg2022}
+      & Vulkan (API)
+      & Delen van een pijplijn vroeger compileren en snel linken
+      & Vereist ondersteuning door de driver \\
+    Advanced Shader Delivery~\autocite{Microsoft2025ASD, Microsoft2026ASD}
+      & Windows, DirectX~12
+      & Shaders vooraf gecompileerd geleverd bij de download
+      & Enkel via ondersteunde winkels; wisselende resultaten \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+\subsection{Shaders en game engines}
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Naast de renderer bevat een game engine onder meer physics, audio en tools voor ontwikkelaars, zodat een studio niet elk onderdeel zelf hoeft te bouwen~\autocite{Gregory2018}. Voor dit onderzoek is vooral de renderer van belang. Die stuurt de grafische pijplijn aan: een reeks stappen die 3D-modellen omzet in pixels op het scherm. Een aantal van die stappen is programmeerbaar met shaders. Een vertex shader berekent de positie van een 3D-model in de game, een pixel shader berekent de kleur van elke pixel op het scherm~\autocite{AkenineMoller2018}. Daarnaast bestaan compute shaders, die buiten de grafische pijplijn algemene berekeningen op de GPU uitvoeren, zoals deeltjeseffecten of nabewerking van het beeld. Er bestaan nog andere types, zoals geometry-, tessellation- en ray tracing-shaders. Dit onderzoek beperkt zich tot grafische en\\compute-pipelines zonder ray tracing, omdat niet alle onderzochte technieken ray tracing ondersteunen: zo werkt PSO precaching in Unreal Engine~5 niet voor ray tracing-pipelines~\autocite{EpicGames2025PSO}.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+De engine geeft opdrachten aan de grafische kaart via een grafische API, zoals DirectX~12 of Vulkan. Die shaders worden in twee stappen gecompileerd. Eerst wordt de shadertaal omgezet naar een tussenvorm van die API (DirectX Intermediate Language (DXIL) of Standard Portable Intermediate Representation (SPIR-V)). Daarna zet de GPU-driver op de pc van de speler die tussenvorm om naar machinecode. In deze moderne API's worden de shaders daarbij samen met de instellingen van de pijplijn gebundeld in Pipeline State Objects (PSO's). Bij oudere API's zoals DirectX~11 (D3D11) gebeurde dat nog niet~\autocite{Ginsburg2022}. Elke combinatie van shaders en instellingen is een aparte PSO~\autocite{EpicGames2025PSO}. Figuur~\ref{fig:shadercompilatie} toont dit proces.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=6mm,
+      stap/.style={draw=hogent-blue, fill=hogent-blue!12, rounded corners=2pt,
+        minimum width=4.6cm, minimum height=7mm, align=center, font=\small},
+      pijl/.style={-{Stealth[length=2mm]}, thick, draw=black!70},
+      label/.style={font=\scriptsize\itshape, text=black!70, align=left}]
+    \node[stap] (code) {Shadercode\\[-1pt]{\scriptsize (HLSL, GLSL)}};
+    \node[stap, below=of code] (ir) {Tussenvorm\\[-1pt]{\scriptsize (DXIL, SPIR-V)}};
+    \node[stap, below=9mm of ir] (pso) {PSO\\[-1pt]{\scriptsize (shaders + pijplijninstellingen)}};
+    \node[stap, below=of pso, draw=hogent-orange, fill=hogent-orange!15] (mc) {Machinecode voor de GPU};
+    \draw[pijl] (code) -- node[label, right=1mm] {shadercompiler} (ir);
+    \draw[pijl] (ir) -- (pso);
+    \draw[pijl] (pso) -- node[label, right=1mm] {GPU-driver} (mc);
+    \path (ir.south) -- coordinate[midway] (grens) (pso.north);
+    \draw[dashed, black!50] ([xshift=-2.9cm]grens) -- ([xshift=2.9cm]grens);
+    \node[label, anchor=south east] at ([xshift=-1.5mm]grens) {bij de ontwikkelaar};
+    \node[label, anchor=north east] at ([xshift=-1.5mm]grens) {op de pc van de speler};
+  \end{tikzpicture}
+  \caption{Compilatie van een shader in twee stappen. De laatste stap gebeurt op de pc van de speler en veroorzaakt laadtijd of stutter. Eigen figuur, gebaseerd op \textcite{AkenineMoller2018} en \textcite{EpicGames2025PSO}.}
+  \label{fig:shadercompilatie}
+\end{figure}
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Het probleem}
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Shaders bevatten vaak veel opties, zoals belichtingsmodellen, schaduwen en mist. Bij $n$ opties die aan of uit kunnen, zijn er tot $2^n$ varianten, en elke extra optie betekent langere buildtijden, grotere data, trager laden en meer geheugen~\autocite{Unity2025Stripping}. Dit fenomeen heet variantexplosie. Grote engines bouwen er eigen systemen voor die code genereren~\autocite{He2018}, wat aangeeft hoe groot het probleem is. Vooraf compileren voor het spelen begint, kost laadtijd en neemt opslag in voor de cache~\autocite{Godot2025Pipelines}. Compileren tijdens het spelen geeft stutter omdat de driver de volledige PSO pas kent bij het tekenen, en het beeld moet dan wachten~\autocite{Ginsburg2022}.
+
+\subsection{Bestaande oplossingen}
+
+Game engines hebben technieken ontwikkeld om de nadelen van shaders te beperken. Unity schrapt varianten die geen enkel materiaal in de build gebruikt (\emph{variant stripping})~\autocite{Unity2025Stripping}. Unreal Engine~5 compileert bij het laden van een object vooraf alle PSO's die het mogelijk nodig heeft (\emph{PSO precaching})~\autocite{EpicGames2025PSO}. Godot~4.4 gebruikt een algemene ubershader tot de geoptimaliseerde versie op de achtergrond gecompileerd is~\autocite{Godot2025Pipelines}.
+
+Tabel~\ref{tab:technieken} geeft een overzicht van deze technieken, aangevuld met twee technieken op het niveau van de grafische API.
+
+
+\subsection{Openstaande vraag}
+
+Elke engine heeft zijn eigen manier van omgaan met de uitdagingen van shaders, zoals minder varianten, vroeger compileren of een algemene shader. In de geraadpleegde bronnen werd geen vergelijking gevonden van de verschillende technieken onder dezelfde omstandigheden, waarbij opslag, laadtijd, stutter en systeembelasting op tegelijk gemeten worden. Ook een combinatie van technieken, zoals variant stripping met ubershaders, werd niet onderzocht. Daarom is het doel van dit onderzoek om de bestaande technieken te vergelijken en een hybride aanpak te onderzoeken.
 
 %---------- Methodologie ------------------------------------------------------
+
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek is een vergelijkende studie met een Proof of Concept (PoC).
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+In deze studie worden de bestaande technieken in Unity, Unreal Engine~5 en Godot~4 vergeleken op laadtijd, stutter, opslag en systeembelasting (RAM, VRAM, CPU en GPU). Van elke engine wordt de meest recente stabiele versie op het moment van het onderzoek gebruikt, en die versie blijft tijdens het onderzoek ongewijzigd. De testscène is identiek in de drie engines. Ook wordt in alle drie de engines DirectX~12 gebruikt. De metingen gebeuren met PresentMon en Windows Performance Counters, aangevuld met de profilers van de engines. De mediaan en spreiding van de resultaten over 30 herhalingen worden geanalyseerd en leiden tot aanbevelingen per engine.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+Voor de hardware wordt een pc met Windows~11 Pro (versie 25H2) gebruikt, met een AMD Ryzen~7 9800X3D CPU, een NVIDIA GeForce~RTX~3060~Ti (8GB VRAM) GPU en 32~GB DDR5-6000 RAM. Alle metingen zullen op de RTX~3060~Ti gebeuren en niet op de iGPU van de CPU. De driverversie van de GPU zal niet veranderen tijdens het onderzoek.\\
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
-
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
-
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\noindent\textbf{Fases van het onderzoek}
+\begin{enumerate}[
+  label=\textbf{Fase \arabic*:}, leftmargin=*, itemindent=2em, labelsep=1em, align=left, itemsep=6pt
+]
+  \item Literatuurstudie: in deze fase wordt de literatuur bestudeerd om deelvragen 1, 2 en 4 te beantwoorden. Dit levert een overzicht van de technieken op. (week 1--3)
+  \item Testscène bouwen in Unity, Unreal Engine~5 en Godot~4. De scène is gebaseerd op een vrij beschikbaar 3D-model in glTF-formaat, zodat ze in elke engine identiek is. Ze gebruikt de standaardmaterialen van elke engine en een deeltjeseffect dat op de GPU draait, zodat ook compute shaders gemeten worden. Een vast camerapad maakt elke meting herhaalbaar. Deze fase omvat ook de tijd om vertrouwd te raken met de drie engines, en levert drie testprojecten en meetscripts op GitHub op. (week 4--6)
+  \item Nulmeting met de standaardinstellingen van elke engine, met DirectX~12 als enige aanpassing. Er wordt gemeten met een koude en een warme cache, telkens 30 keer. Dit beantwoordt deelvraag 3 en levert een dataset van de nulmeting op. (week 7--8)
+  \item Geoptimaliseerde aanpak per engine en een hybride aanpak, gemeten op dezelfde manier als in fase 3. Dit beantwoordt deelvragen 5 en 6 en levert een hybride PoC en meetresultaten op. (week 9--11)
+  \item Analyse: de metingen worden statistisch vergeleken en vertaald naar aanbevelingen per engine. Dit beantwoordt deelvraag 7 en levert de afgewerkte bachelorproef met conclusies en aanbevelingen op. (week 12--14)
+\end{enumerate}
 
 %---------- Verwachte resultaten ----------------------------------------------
+
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
+Er wordt gemeten: opslag, RAM en VRAM in MB, laadtijd in seconden, CPU- en GPU-gebruik in \%, en het aantal haperingen. Een hapering is een frame dat langer duurt dan een vooraf vastgelegde grens, bijvoorbeeld twee keer de mediane frametijd. De resultaten zullen getoond worden in een grafiekvorm zoals in Figuur~\ref{fig:verwachte_resultaten_mockup}. 
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Variant stripping (Unity) zal naar verwachting de opslag en laadtijd verlagen, maar kan visuele fouten geven als een geschrapte variant toch nodig blijkt. PSO precaching (Unreal Engine~5) zal naar verwachting minder stutter geven, maar een langere laadtijd, meer opslag en meer CPU-gebruik tijdens het laden, omdat het vooraf compileert. Ubershaders (Godot~4.4) zullen naar verwachting een korte laadtijd en weinig stutter geven, maar een hogere GPU-belasting tijdens het spelen, omdat de ubershader trager is per pixel. De hybride aanpak zal naar verwachting op geen enkele meetwaarde het best scoren, maar wel de beste totale afweging bieden tussen laadtijd, stutter, opslag en systeembelasting.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+De verwachte conclusie is dat geen enkele techniek alle problemen oplost, en dat een hybride aanpak de beste afweging biedt. Mogelijk hangt de beste aanpak af van de manier waarop een studio zijn game wil uitbrengen, en welk type game het is. De meerwaarde voor de doelgroep is dat ze met de resultaten objectieve cijfers krijgen om te beslissen welke aanpak ze inschakelen, aanbevelingen krijgen per engine, en dat studio's met een eigen engine inzicht krijgen in de verschillende technieken.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
+Wijken de resultaten af van deze verwachtingen, dan wordt onderzocht waarom, bijvoorbeeld door de invloed van de driver-cache of van de gekozen testscène. Ray tracing-pipelines vallen buiten dit onderzoek en vormen een mogelijke richting voor verder onderzoek.
 
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar, bar width=10pt, width=0.75\textwidth, height=6cm,
+        symbolic x coords={Unity, Unreal Engine 5, Godot 4},
+        xtick=data, enlarge x limits=0.25,
+        ylabel={Laadtijd koude start (s)}, ymin=0,
+        legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3, font=\small},
+        title={\small Laadtijd per engine en strategie (fictieve waarden)}]
+      \addplot coordinates {(Unity,30) (Unreal Engine 5,45) (Godot 4,25)};
+      \addplot coordinates {(Unity,20) (Unreal Engine 5,30) (Godot 4,18)};
+      \addplot coordinates {(Unity,12) (Unreal Engine 5,18) (Godot 4,12)};
+      \legend{Standaard, Geoptimaliseerd, Hybride}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Mock-up van de verwachte resultaten. Analoge grafieken worden gemaakt voor opslaggebruik (MB), RAM/VRAM (MB), CPU/GPU-gebruik (\%) en het aantal haperingen.}
+  \label{fig:verwachte_resultaten_mockup}
+\end{figure*}
