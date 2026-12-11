@@ -84,19 +84,17 @@ Het eindresultaat is een Proof of Concept met een identieke testscène in de dri
 
 Naast de renderer bevat een game engine onder meer physics, audio en tools voor ontwikkelaars, zodat een studio niet elk onderdeel zelf hoeft te bouwen~\autocite{Gregory2018}. Voor dit onderzoek is vooral de renderer van belang. Die stuurt de grafische pijplijn aan: een reeks stappen die 3D-modellen omzet in pixels op het scherm. Een aantal van die stappen is programmeerbaar met shaders. Een vertex shader berekent de positie van een 3D-model in de game, een pixel shader berekent de kleur van elke pixel op het scherm~\autocite{AkenineMoller2018}. Daarnaast bestaan compute shaders, die buiten de grafische pijplijn algemene berekeningen op de GPU uitvoeren, zoals deeltjeseffecten of nabewerking van het beeld. Er bestaan nog andere types, zoals geometry-, tessellation- en ray tracing-shaders. Dit onderzoek beperkt zich tot grafische en\\compute-pipelines zonder ray tracing, omdat niet alle onderzochte technieken ray tracing ondersteunen: zo werkt PSO precaching in Unreal Engine~5 niet voor ray tracing-pipelines~\autocite{EpicGames2025PSO}.
 
-De engine geeft opdrachten aan de grafische kaart via een grafische API, zoals DirectX~12 of Vulkan. Die shaders worden in twee stappen gecompileerd. Eerst wordt de shadertaal omgezet naar een tussenvorm van die API (DirectX Intermediate Language (DXIL) of Standard Portable Intermediate Representation (SPIR-V)). Daarna zet de GPU-driver op de pc van de speler die tussenvorm om naar machinecode. In deze moderne API's worden de shaders daarbij samen met de instellingen van de pijplijn gebundeld in Pipeline State Objects (PSO's). Bij oudere API's zoals DirectX~11 (D3D11) gebeurde dat nog niet~\autocite{Ginsburg2022}. Elke combinatie van shaders en instellingen is een aparte PSO~\autocite{EpicGames2025PSO}. Figuur~\ref{fig:shadercompilatie} toont dit proces.
-
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[
-      node distance=6mm,
+      node distance=4mm,
       stap/.style={draw=hogent-blue, fill=hogent-blue!12, rounded corners=2pt,
-        minimum width=4.6cm, minimum height=7mm, align=center, font=\small},
+        minimum width=4.6cm, minimum height=6mm, inner sep=2pt, align=center, font=\small},
       pijl/.style={-{Stealth[length=2mm]}, thick, draw=black!70},
       label/.style={font=\scriptsize\itshape, text=black!70, align=left}]
     \node[stap] (code) {Shadercode\\[-1pt]{\scriptsize (HLSL, GLSL)}};
     \node[stap, below=of code] (ir) {Tussenvorm\\[-1pt]{\scriptsize (DXIL, SPIR-V)}};
-    \node[stap, below=9mm of ir] (pso) {PSO\\[-1pt]{\scriptsize (shaders + pijplijninstellingen)}};
+    \node[stap, below=8mm of ir] (pso) {PSO\\[-1pt]{\scriptsize (shaders + pijplijninstellingen)}};
     \node[stap, below=of pso, draw=hogent-orange, fill=hogent-orange!15] (mc) {Machinecode voor de GPU};
     \draw[pijl] (code) -- node[label, right=1mm] {shadercompiler} (ir);
     \draw[pijl] (ir) -- (pso);
@@ -109,6 +107,8 @@ De engine geeft opdrachten aan de grafische kaart via een grafische API, zoals D
   \caption{Compilatie van een shader in twee stappen. De laatste stap gebeurt op de pc van de speler en veroorzaakt laadtijd of stutter. Eigen figuur, gebaseerd op \textcite{AkenineMoller2018} en \textcite{EpicGames2025PSO}.}
   \label{fig:shadercompilatie}
 \end{figure}
+
+De engine geeft opdrachten aan de grafische kaart via een grafische API, zoals DirectX~12 of Vulkan. Die shaders worden in twee stappen gecompileerd. Eerst wordt de shadertaal omgezet naar een tussenvorm van die API (DirectX Intermediate Language (DXIL) of Standard Portable Intermediate Representation (SPIR-V)). Daarna zet de GPU-driver op de pc van de speler die tussenvorm om naar machinecode. In deze moderne API's worden de shaders daarbij samen met de instellingen van de pijplijn gebundeld in Pipeline State Objects (PSO's). Bij oudere API's zoals DirectX~11 (D3D11) gebeurde dat nog niet~\autocite{Ginsburg2022}. Elke combinatie van shaders en instellingen is een aparte PSO~\autocite{EpicGames2025PSO}. Figuur~\ref{fig:shadercompilatie} toont dit proces.
 
 \subsection{Het probleem}
 
@@ -151,23 +151,17 @@ Voor de hardware wordt een pc met Windows~11 Pro (versie 25H2) gebruikt, met een
 
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
-Er wordt gemeten: opslag, RAM en VRAM in MB, laadtijd in seconden, CPU- en GPU-gebruik in \%, en het aantal haperingen. Een hapering is een frame dat langer duurt dan een vooraf vastgelegde grens, bijvoorbeeld twee keer de mediane frametijd. De resultaten zullen getoond worden in een grafiekvorm zoals in Figuur~\ref{fig:verwachte_resultaten_mockup}. 
+Er wordt gemeten: opslag, RAM en VRAM in MB, laadtijd in seconden, CPU- en GPU-gebruik in \%, en het aantal haperingen. Een hapering is een frame dat langer duurt dan een vooraf vastgelegde grens, bijvoorbeeld twee keer de mediane frametijd. De resultaten zullen getoond worden in een grafiekvorm zoals in Figuur~\ref{fig:verwachte_resultaten_mockup}.
 
-Variant stripping (Unity) zal naar verwachting de opslag en laadtijd verlagen, maar kan visuele fouten geven als een geschrapte variant toch nodig blijkt. PSO precaching (Unreal Engine~5) zal naar verwachting minder stutter geven, maar een langere laadtijd, meer opslag en meer CPU-gebruik tijdens het laden, omdat het vooraf compileert. Ubershaders (Godot~4.4) zullen naar verwachting een korte laadtijd en weinig stutter geven, maar een hogere GPU-belasting tijdens het spelen, omdat de ubershader trager is per pixel. De hybride aanpak zal naar verwachting op geen enkele meetwaarde het best scoren, maar wel de beste totale afweging bieden tussen laadtijd, stutter, opslag en systeembelasting.
-
-De verwachte conclusie is dat geen enkele techniek alle problemen oplost, en dat een hybride aanpak de beste afweging biedt. Mogelijk hangt de beste aanpak af van de manier waarop een studio zijn game wil uitbrengen, en welk type game het is. De meerwaarde voor de doelgroep is dat ze met de resultaten objectieve cijfers krijgen om te beslissen welke aanpak ze inschakelen, aanbevelingen krijgen per engine, en dat studio's met een eigen engine inzicht krijgen in de verschillende technieken.
-
-Wijken de resultaten af van deze verwachtingen, dan wordt onderzocht waarom, bijvoorbeeld door de invloed van de driver-cache of van de gekozen testscène. Ray tracing-pipelines vallen buiten dit onderzoek en vormen een mogelijke richting voor verder onderzoek.
-
-\begin{figure*}[t]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-        ybar, bar width=10pt, width=0.75\textwidth, height=6cm,
+        ybar, bar width=7pt, width=\columnwidth, height=4.5cm,
         symbolic x coords={Unity, Unreal Engine 5, Godot 4},
         xtick=data, enlarge x limits=0.25,
         ylabel={Laadtijd koude start (s)}, ymin=0,
-        legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3, font=\small},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=3, font=\small},
         title={\small Laadtijd per engine en strategie (fictieve waarden)}]
       \addplot coordinates {(Unity,30) (Unreal Engine 5,45) (Godot 4,25)};
       \addplot coordinates {(Unity,20) (Unreal Engine 5,30) (Godot 4,18)};
@@ -177,4 +171,10 @@ Wijken de resultaten af van deze verwachtingen, dan wordt onderzocht waarom, bij
   \end{tikzpicture}
   \caption{Mock-up van de verwachte resultaten. Analoge grafieken worden gemaakt voor opslaggebruik (MB), RAM/VRAM (MB), CPU/GPU-gebruik (\%) en het aantal haperingen.}
   \label{fig:verwachte_resultaten_mockup}
-\end{figure*}
+\end{figure}
+
+Variant stripping (Unity) zal naar verwachting de opslag en laadtijd verlagen, maar kan visuele fouten geven als een geschrapte variant toch nodig blijkt. PSO precaching (Unreal Engine~5) zal naar verwachting minder stutter geven, maar een langere laadtijd, meer opslag en meer CPU-gebruik tijdens het laden, omdat het vooraf compileert. Ubershaders (Godot~4.4) zullen naar verwachting een korte laadtijd en weinig stutter geven, maar een hogere GPU-belasting tijdens het spelen, omdat de ubershader trager is per pixel. De hybride aanpak zal naar verwachting op geen enkele meetwaarde het best scoren, maar wel de beste totale afweging bieden tussen laadtijd, stutter, opslag en systeembelasting.
+
+De verwachte conclusie is dat geen enkele techniek alle problemen oplost, en dat een hybride aanpak de beste afweging biedt. Mogelijk hangt de beste aanpak af van de manier waarop een studio zijn game wil uitbrengen, en welk type game het is. De meerwaarde voor de doelgroep is dat ze met de resultaten objectieve cijfers krijgen om te beslissen welke aanpak ze inschakelen, aanbevelingen krijgen per engine, en dat studio's met een eigen engine inzicht krijgen in de verschillende technieken.
+
+Wijken de resultaten af van deze verwachtingen, dan wordt onderzocht waarom, bijvoorbeeld door de invloed van de driver-cache of van de gekozen testscène. Ray tracing-pipelines vallen buiten dit onderzoek en vormen een mogelijke richting voor verder onderzoek.
